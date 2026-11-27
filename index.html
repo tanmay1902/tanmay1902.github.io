@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tanmay Pandey — Membrane Biophysics</title>
-<meta name="description" content="Tanmay Pandey — biophysics student working on membrane mechanics, giant plasma membrane vesicles and quantitative image analysis.">
+<meta name="description" content="Tanmay Pandey — biophysics student studying membrane dynamics during vesiculation and the membrane biophysics of regulated cell death, using giant plasma membrane vesicles and quantitative image analysis.">
 <meta name="theme-color" content="#050506">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -166,6 +166,8 @@ section.block{padding:130px 0 0;scroll-margin-top:40px}
 
 /* tools */
 .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tool-wide{grid-column:1/-1}
+.tool-wide .kind{margin-bottom:28px}
 .tool{border:1px solid var(--line);border-radius:14px;padding:30px;background:var(--bg-2);position:relative;overflow:hidden;transition:border-color .3s,transform .3s;display:flex;flex-direction:column}
 .tool:hover{border-color:var(--line-2);transform:translateY(-3px)}
 .tool:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,var(--glow) 0%,transparent 68%);opacity:.22;transition:opacity .4s}
@@ -306,7 +308,7 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
     <div class="status rv"><span class="pulse"></span>Master's thesis · Max Planck Institute of Biophysics, Frankfurt</div>
     <h1 class="rv">Tanmay<br><em>Pandey</em></h1>
     <div class="hero-sub rv">
-      <p>Biophysicist studying how <span class="g">membranes</span> bend, flicker and break — measured through fluorescence microscopy and <span class="r">quantitative image analysis</span>.</p>
+      <p>Biophysicist studying how <span class="g">membranes</span> reshape and bud off into vesicles, and how they fail when <span class="r">cells die</span>. I measure this with fluorescence microscopy and quantitative image analysis.</p>
       <div class="hero-actions">
         <a href="#about" class="btn primary">About me <i class="fas fa-arrow-down"></i></a>
         <a href="tanmay_cv.pdf" target="_blank" class="btn">Download CV</a>
@@ -326,9 +328,9 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
 
     <div class="lab">
       <div class="lab-text rv">
-        <p>I'm a BS–MS student at <span class="m">IISER Mohali</span>, working on <mark>membrane mechanics</mark>, giant plasma membrane vesicles and quantitative image analysis.</p>
-        <p>My bench is part wet-lab, part code: I isolate <mark class="r">GPMVs</mark> from living cells, image them for hours, and build the pipelines that turn every frame into tension, rigidity and shape.</p>
-        <p class="m" style="font-size:1rem;color:var(--muted)">Right now: mapping how membrane blebs change mechanically as cells go through regulated necrotic death — at the Max Planck Institute of Biophysics.</p>
+        <p>I'm a BS–MS student at <span class="m">IISER Mohali</span> studying <mark>membrane dynamics during vesiculation</mark>: how the plasma membrane deforms, blebs and buds off into giant plasma membrane vesicles, and how those vesicles change over time.</p>
+        <p>My bench is part wet lab, part code. I induce <mark class="r">GPMVs</mark> from living cells, image them for hours, and build the pipelines that turn every frame into shape, tension and bending rigidity.</p>
+        <p>Now I'm moving into <mark class="r">cell-death membrane biophysics</mark>. At the Max Planck Institute of Biophysics I'm measuring how membrane blebs change mechanically as cells go through regulated necrotic death.</p>
       </div>
       <figure class="portrait rv">
         <img src="tanmay.jpeg" alt="Portrait of Tanmay Pandey" loading="lazy">
@@ -338,26 +340,26 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
 
     <div class="stats rv">
       <div class="stat"><b>4</b><span>Papers</span></div>
-      <div class="stat"><b>2</b><span>Open tools</span></div>
+      <div class="stat"><b>3</b><span>Open tools</span></div>
       <div class="stat"><b>3</b><span>Labs · 2 countries</span></div>
       <div class="stat"><b>5<sup style="font-size:.5em">th</sup></b><span>Year BS–MS</span></div>
     </div>
 
     <div class="focus rv">
       <div class="focus-card">
-        <div class="ch" style="color:var(--gfp)">CH1 · MECHANICS</div>
-        <h3>Membrane micromechanics</h3>
-        <p>Tension, bending rigidity and permeability of plasma membrane vesicles, and how they evolve over time.</p>
+        <div class="ch" style="color:var(--gfp)">CH1 · VESICULATION</div>
+        <h3>Membrane dynamics</h3>
+        <p>How plasma membranes bleb and bud into vesicles, and how vesicle shape, tension and bending rigidity evolve over time.</p>
       </div>
       <div class="focus-card">
-        <div class="ch" style="color:var(--rho)">CH2 · IMAGING</div>
+        <div class="ch" style="color:var(--rho)">CH2 · CELL DEATH</div>
+        <h3>Membranes in dying cells</h3>
+        <p>Blebbing, swelling and loss of membrane integrity during regulated necrosis, measured on vesicles from dying cells.</p>
+      </div>
+      <div class="focus-card">
+        <div class="ch" style="color:var(--dapi)">CH3 · IMAGING</div>
         <h3>Quantitative microscopy</h3>
-        <p>Brightfield and fluorescence imaging of vesicles, with deep-learning segmentation and sub-pixel contour tracking.</p>
-      </div>
-      <div class="focus-card">
-        <div class="ch" style="color:var(--dapi)">CH3 · COMPUTE</div>
-        <h3>Physical computing</h3>
-        <p>Simulating DNA-based spring–mass networks as reservoirs that learn, selected by directed evolution.</p>
+        <p>Long-term brightfield and fluorescence imaging, with deep-learning segmentation and sub-pixel contour tracking.</p>
       </div>
     </div>
   </div>
@@ -377,7 +379,7 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
           <h3>Master's Thesis Project Intern</h3>
           <div class="inst"><img src="mpi.jpg" alt="Max Planck Society logo">Max Planck Institute of Biophysics, Frankfurt <span class="sup">// Dr. Uris Ros</span></div>
           <div class="project"><small>Project</small>Micromechanics of Membrane Blebs in Regulated Necrotic Cell Death</div>
-          <ul><li>Investigating time-dependent biophysical profiles (tension, rigidity, permeability) in giant plasma membrane vesicles (GPMVs) across regulated cell death channels.</li></ul>
+          <ul><li>Measuring how membrane tension, bending rigidity and permeability change over time in giant plasma membrane vesicles (GPMVs) from cells undergoing different regulated necrotic cell-death pathways.</li></ul>
         </div>
       </article>
       <article class="row rv">
@@ -386,8 +388,8 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
           <h3>Project Intern — Soft Matter Biophysics Lab</h3>
           <div class="inst"><img src="IISER-Mohali_Logo.svg" alt="IISER Mohali logo">IISER Mohali <span class="sup">// Dr. Tripta Bhatia</span></div>
           <ul>
-            <li>Engineered micro-contour tracking protocols for biomimetic and plasma membrane vesicles.</li>
-            <li>Configured automated algorithm suites for geometric parameter parsing from brightfield and fluorescence microscopy datasets to isolate baseline membrane deviations.</li>
+            <li>Studied the shapes and long-term shape evolution of biomimetic and plasma membrane vesicles.</li>
+            <li>Built contour-tracking and deep-learning segmentation pipelines that extract shape parameters from brightfield and fluorescence movies (VesEvol, Vesicle Shape Analysis Toolkit).</li>
           </ul>
         </div>
       </article>
@@ -475,6 +477,13 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
         <p>Automation pipeline for micro-contour extraction, local curvature calculations and quantitative mechanical analysis of biomimetic and plasma membrane vesicles.</p>
         <div class="chips"><span class="chip">Python</span><span class="chip">Curvature</span><span class="chip">Zenodo</span></div>
         <a class="doi" href="https://doi.org/10.5281/zenodo.17104430" target="_blank" rel="noopener">10.5281/zenodo.17104430 <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="tool tool-wide rv" style="--glow:var(--dapi)">
+        <div class="kind">Web app · wet lab</div>
+        <h3>Bench</h3>
+        <p>A browser-based helper for plate-based cell experiments. It covers cell seeding with stock normalisation, a plate designer, dye and treatment working solutions with vehicle controls, bench calculators and timers, and it prints a protocol for the bench.</p>
+        <div class="chips"><span class="chip">Cell culture</span><span class="chip">Plate layouts</span><span class="chip">Calculators</span></div>
+        <a class="doi" href="lab/">Open the bench helper <i class="fas fa-arrow-right"></i></a>
       </div>
     </div>
   </div>
