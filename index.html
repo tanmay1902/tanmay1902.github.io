@@ -31,27 +31,11 @@ a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 
-/* ---------- intro / boot ---------- */
-#boot{position:fixed;inset:0;z-index:100;background:#000;transition:opacity .8s ease,visibility .8s ease,transform .8s ease}
-#boot.done{opacity:0;visibility:hidden;transform:scale(1.04)}
-#cellcv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.boot-title{position:absolute;top:28px;left:28px;right:28px;display:flex;justify-content:space-between;font:400 .66rem/1.7 var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-.boot-title b{color:var(--text);font-weight:500}
-.boot-title .rec{color:var(--rho)}
-.boot-log{position:absolute;left:28px;bottom:96px;width:min(440px,calc(100vw - 56px));font:400 .76rem/1.85 var(--mono);color:var(--muted)}
-.boot-line{opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.boot-line.on{opacity:1;transform:none}
-.boot-line .t{color:var(--dim);margin-right:8px}
-.boot-line .ok{color:var(--gfp)} .boot-line .pi{color:var(--rho)} .boot-line .hl{color:var(--text)}
-.boot-bar{margin-top:14px;height:2px;background:var(--line);overflow:hidden}
-.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gfp),var(--rho))}
-.boot-foot{position:absolute;left:28px;right:28px;bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* ---------- pill buttons (metadata modal) ---------- */
 .boot-btn{font:500 .7rem var(--mono);color:var(--muted);background:rgba(15,15,18,.8);border:1px solid var(--line-2);padding:10px 16px;border-radius:999px;cursor:pointer;letter-spacing:.04em;transition:.2s;display:inline-flex;gap:9px;align-items:center}
 .boot-btn:hover{color:var(--text);border-color:var(--text)}
 .boot-btn.meta{color:var(--gfp);border-color:rgba(70,245,160,.4)}
 .boot-btn.meta:hover{background:rgba(70,245,160,.08);border-color:var(--gfp)}
-.boot-legend{position:absolute;right:28px;bottom:96px;font:400 .64rem/1.9 var(--mono);color:var(--dim);text-align:right}
-.boot-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:8px;vertical-align:middle}
 
 /* ---------- visitor metadata modal ---------- */
 #meta{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -256,10 +240,7 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
   section.block{padding-top:100px}
   .tool{padding:24px}
   .nav-links.open{padding:8px 16px 18px}
-  .boot-legend,.scalebar{display:none}
-  .boot-title{left:16px;right:16px}
-  .boot-log{left:16px;bottom:80px;width:calc(100vw - 32px);font-size:.68rem}
-  .boot-foot{left:16px;right:16px;bottom:20px}
+  .scalebar{display:none}
   .boot-btn{padding:9px 12px;font-size:.64rem}
   .meta-grid{grid-template-columns:1fr}
   .meta-panel{padding:22px 18px 26px}
@@ -272,29 +253,6 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
 </style>
 </head>
 <body>
-
-<!-- ============ INTRO ============ -->
-<div id="boot" role="dialog" aria-label="Loading: animation of a cell undergoing necrotic death">
-  <canvas id="cellcv" aria-hidden="true"></canvas>
-  <div class="boot-title">
-    <span><b>Live-cell imaging</b> · regulated necrosis<br>HEK293T · 63× oil</span>
-    <span><span class="rec">● REC</span><br><span id="bootT">t = 00:00 min</span></span>
-  </div>
-  <div class="boot-log" aria-live="polite">
-    <div class="boot-line"><span class="t">00:00</span>healthy cell · membrane intact <span class="ok">ok</span></div>
-    <div class="boot-line"><span class="t">04:10</span>necroptotic trigger · RIPK1/RIPK3 <span class="hl">necrosome</span></div>
-    <div class="boot-line"><span class="t">11:30</span>MLKL → plasma membrane · <span class="hl">blebbing</span></div>
-    <div class="boot-line"><span class="t">19:45</span>osmotic swelling · PI uptake <span class="pi">↑</span></div>
-    <div class="boot-line"><span class="t">27:00</span>membrane rupture · <span class="pi">lysis</span></div>
-    <div class="boot-line"><span class="t">27:01</span>loading <span class="hl">tanmay pandey</span>_</div>
-    <div class="boot-bar"><i></i></div>
-  </div>
-  <div class="boot-legend">membrane <i style="background:var(--gfp)"></i><br>nucleus <i style="background:var(--dapi)"></i><br>propidium iodide <i style="background:var(--rho)"></i></div>
-  <div class="boot-foot">
-    <button class="boot-btn meta" id="bootMeta" type="button"><i class="fas fa-satellite-dish"></i> sample metadata · your connection</button>
-    <button class="boot-btn" id="bootSkip" type="button">skip →</button>
-  </div>
-</div>
 
 <!-- ============ VISITOR METADATA MODAL ============ -->
 <div id="meta" role="dialog" aria-modal="true" aria-labelledby="metaTitle">
@@ -456,15 +414,15 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
       <h2>Selected <em>papers.</em></h2>
     </div>
     <div class="pubs">
-      <div class="pub rv">
+      <a class="pub rv" href="https://doi.org/10.1039/D6SM01060A" target="_blank" rel="noopener">
         <div class="pub-year">2026</div>
         <div>
-          <div class="pub-title">Evolution of Vesicle Shape Parameters Based on A Deep-Learning Based Image Analysis Framework Over Extended Time Periods <span class="tag">Accepted</span></div>
+          <div class="pub-title">Evolution of Vesicle Shape Parameters Based on A Deep-Learning Based Image Analysis Framework Over Extended Time Periods <span class="tag">New</span></div>
           <div class="pub-authors"><b>T. Pandey</b>, R. Kudawla, J.V.B.S, C. Devarakonda, A. Chatterjee, T. Bhatia</div>
           <div class="pub-venue">Soft Matter · RSC</div>
         </div>
-        <span class="pub-link none" title="DOI coming soon"><i class="fas fa-hourglass-half"></i></span>
-      </div>
+        <span class="pub-link"><i class="fas fa-arrow-right"></i></span>
+      </a>
       <a class="pub rv" href="https://doi.org/10.1088/2634-4386/ae2cc3" target="_blank" rel="noopener">
         <div class="pub-year">2026</div>
         <div>
@@ -731,130 +689,6 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
   meta.addEventListener('click',e=>{ if(e.target===meta) closeMeta(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&meta.classList.contains('open')) closeMeta(); });
 
-  /* ---------- intro: cell death + blebs (plays on every load) ---------- */
-  const boot = document.getElementById('boot');
-  const qs = new URLSearchParams(location.search);
-  let seen = false;
-  if (qs.has('nointro')) seen = true;
-  const skipIntro = seen || reduce;
-  if (skipIntro) { boot.remove(); }
-  else runBoot();
-
-  function runBoot(){
-    document.body.style.overflow='hidden';
-    const cc=document.getElementById('cellcv'), g=cc.getContext('2d');
-    const lines=boot.querySelectorAll('.boot-line'), bar=boot.querySelector('.boot-bar i'), bt=document.getElementById('bootT');
-    const DUR=5600, MARKS=[0,.17,.36,.6,.84,.97];
-    const fq=parseFloat(qs.get('intro')), FREEZE=isNaN(fq)?-1:Math.min(1,Math.max(0,fq)); // ?intro=0.5 previews a frame
-    let BW,BH,cx,cy,R0,start=null,finished=false,raf;
-    const rnd=(a,b)=>a+Math.random()*(b-a);
-    const ss=(a,b,x)=>{ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
-    const blebs=[]; const nb=6;
-    for(let i=0;i<nb;i++) blebs.push({ang:i/nb*6.283+rnd(-.35,.35), w:rnd(.11,.17), amp:rnd(.22,.4), s:rnd(.2,.46), f:rnd(1.5,3.5), ph:rnd(0,6.28)});
-    const flick=[]; for(let m=2;m<=6;m++) flick.push({m,a:.018/m*rnd(.6,1.4),w:rnd(.8,2),p:rnd(0,6.28)});
-    const arcs=[]; for(let i=0;i<18;i++) arcs.push({v:rnd(.5,1.3),rot:rnd(-.6,.6)});
-    const debris=[]; for(let i=0;i<70;i++) debris.push({a:rnd(0,6.283),v:rnd(.4,1.6),r:rnd(.8,2.6),c:Math.random()<.6?0:1});
-    const neigh=[]; for(let i=0;i<5;i++) neigh.push({x:Math.random(),y:Math.random(),r:rnd(.05,.1),p:rnd(0,6.28)});
-    function size(){
-      const d=Math.min(devicePixelRatio||1,2); BW=cc.clientWidth; BH=cc.clientHeight;
-      cc.width=BW*d; cc.height=BH*d; g.setTransform(d,0,0,d,0,0);
-      const mob=BW<700; cx=BW*(mob?.5:.58); cy=BH*(mob?.36:.46);
-      R0=Math.max(56,Math.min(170,Math.min(BW,BH)*(mob?.2:.17)));
-    }
-    size(); addEventListener('resize',size);
-    function radius(th,p,t){
-      let r=1;
-      for(const f of flick) r+=f.a*Math.cos(f.m*th+f.p+t*f.w);
-      for(const b of blebs){
-        let d=Math.abs(th-b.ang)%6.2832; if(d>3.1416) d=6.2832-d;
-        const grow=ss(b.s,b.s+.16,p)*(1-.55*ss(.6,.85,p));            // blebs flatten as the cell swells
-        const pulse=1+.18*Math.sin(t*b.f+b.ph);                          // blebs inflate/retract
-        r+=b.amp*grow*pulse*Math.exp(-(d*d)/(2*b.w*b.w));
-      }
-      return r*R0*(1+.3*ss(.58,.86,p));
-    }
-    function path(p,t,a0,a1,ox,oy,scale){
-      const N=Math.max(8,Math.round((a1-a0)/6.283*140));
-      g.beginPath();
-      for(let i=0;i<=N;i++){
-        const th=a0+(a1-a0)*i/N, r=radius(((th%6.2832)+6.2832)%6.2832,p,t)*(scale||1);
-        const x=cx+ox+r*Math.cos(th), y=cy+oy+r*Math.sin(th);
-        i?g.lineTo(x,y):g.moveTo(x,y);
-      }
-    }
-    function draw(now){
-      if(start===null) start=now;
-      const el=now-start, t=el/1000;
-      const p=FREEZE>=0?FREEZE:Math.min(1,el/DUR);
-      const pi=ss(.6,.9,p), ru=ss(.86,1,p);
-      g.clearRect(0,0,BW,BH);
-      // neighbouring healthy cells, out of focus
-      g.lineWidth=1.2;
-      for(const n of neigh){
-        g.beginPath(); g.arc(n.x*BW,n.y*BH,n.r*Math.min(BW,BH)*(1+.02*Math.sin(t+n.p)),0,6.283);
-        g.strokeStyle='rgba(70,245,160,.07)'; g.stroke();
-      }
-      g.globalCompositeOperation='lighter';
-      // cytoplasm + PI influx
-      if(ru<1){
-        const fill=g.createRadialGradient(cx,cy,0,cx,cy,R0*1.4);
-        fill.addColorStop(0,`rgba(${Math.round(70+185*pi)},${Math.round(245-153*pi)},${Math.round(160+8*pi)},${(.06+.12*pi)*(1-ru)})`);
-        fill.addColorStop(1,'rgba(0,0,0,0)');
-        g.fillStyle=fill; path(p,t,0,6.2832,0,0); g.closePath(); g.fill();
-      }
-      // nucleus: DAPI blue -> PI magenta
-      const nr=R0*.36*(1+.12*pi), nc=[Math.round(107+148*pi),Math.round(139-47*pi),Math.round(255-87*pi)];
-      g.save(); g.globalAlpha=1-ru*.9;
-      g.shadowColor=`rgba(${nc},.9)`; g.shadowBlur=24;
-      g.beginPath();
-      for(let i=0;i<=60;i++){ const th=i/60*6.283, r=nr*(1+.05*Math.sin(3*th+t*1.3)+.03*Math.cos(5*th-t)); i?g.lineTo(cx+r*Math.cos(th)*1.1,cy+r*Math.sin(th)):g.moveTo(cx+r*1.1,cy); }
-      g.closePath(); g.fillStyle=`rgba(${nc},${.22+.3*pi})`; g.fill();
-      g.strokeStyle=`rgba(${nc},.8)`; g.lineWidth=1.4; g.stroke();
-      g.restore();
-      // plasma membrane
-      g.shadowColor='rgba(70,245,160,.9)'; g.shadowBlur=18;
-      g.strokeStyle=`rgba(70,245,160,${.95-.3*pi})`; g.lineWidth=2.4;
-      if(ru<=0){ path(p,t,0,6.2832,0,0); g.closePath(); g.stroke(); }
-      else{
-        const n=arcs.length, slot=6.2832/n, fill=1-.55*ru;
-        for(let i=0;i<n;i++){
-          const a=arcs[i], a0=i*slot+slot*(1-fill)/2, a1=a0+slot*fill, mid=(a0+a1)/2;
-          const off=ru*R0*1.1*a.v;
-          g.globalAlpha=1-ru;
-          path(p,t,a0,a1,Math.cos(mid)*off,Math.sin(mid)*off,1+.1*ru); g.stroke();
-        }
-        g.globalAlpha=1;
-      }
-      g.shadowBlur=0;
-      // debris after rupture
-      if(ru>0){
-        for(const d of debris){
-          const dist=R0*(1.1+ru*2.4*d.v);
-          g.fillStyle=d.c?`rgba(255,92,168,${(1-ru)*.9})`:`rgba(70,245,160,${(1-ru)*.9})`;
-          g.beginPath(); g.arc(cx+Math.cos(d.a)*dist,cy+Math.sin(d.a)*dist,d.r,0,6.283); g.fill();
-        }
-      }
-      g.globalCompositeOperation='source-over';
-      // HUD
-      MARKS.forEach((m,i)=>{ if(p>=m) lines[i].classList.add('on'); });
-      bar.style.width=(p*100)+'%';
-      const mins=p*27.02; bt.textContent='t = '+String(Math.floor(mins)).padStart(2,'0')+':'+String(Math.floor((mins%1)*60)).padStart(2,'0')+' min';
-      if(p<1||FREEZE>=0) raf=requestAnimationFrame(draw);
-      else if(meta.classList.contains('open')) onMetaClose=finish;   // hold on the final frame while the visitor reads their metadata
-      else setTimeout(finish,350);
-    }
-    function finish(){
-      if(finished) return; finished=true; cancelAnimationFrame(raf);
-      boot.classList.add('done'); document.body.style.overflow='';
-      removeEventListener('resize',size);
-      revealHero();
-      setTimeout(()=>boot.remove(),900);
-    }
-    document.getElementById('bootSkip').addEventListener('click',finish);
-    document.getElementById('bootMeta').addEventListener('click',openMeta);
-    raf=requestAnimationFrame(draw);
-  }
-
   /* ---------- nav ---------- */
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
@@ -866,7 +700,7 @@ footer{border-top:1px solid var(--line);margin-top:110px;padding-top:24px;displa
   /* ---------- reveal on scroll ---------- */
   const heroEls = document.querySelectorAll('.hero .rv');
   function revealHero(){ heroEls.forEach((el,k) => setTimeout(() => el.classList.add('in'), 120*k)); }
-  if (seen || reduce) revealHero();
+  revealHero();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('main .rv').forEach(el => io.observe(el));
 
